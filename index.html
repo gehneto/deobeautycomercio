@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deo Beauty Comercio em Geral Ltda - Cosméticos & Perfumaria</title>
+
+  <meta name="description" content="Deo Beauty – Cosméticos, perfumaria, higiene pessoal e moda. Loja localizada em Fortaleza - CE.">
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/brnLbhVc/Logo-G-removebg-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+      :root{
+          --bg-color:#060607;
+          --secondary-bg:#0d0f12;
+          --card-bg:#161b22;
+          --primary-color:#ff4fbf; /* rosa ciclo */
+          --primary-color-soft:rgba(255,79,191,0.22);
+          --text-color:#f5f5f5;
+          --secondary-text:#d0d0d0;
+      }
+
+      *{margin:0;padding:0;box-sizing:border-box;}
+      body{
+          background:var(--bg-color);
+          font-family:'Montserrat',sans-serif;
+          color:var(--text-color);
+      }
+      a{text-decoration:none;color:inherit;}
+      img{display:block;max-width:100%;}
+
+      /* HEADER */
+      .header{
+          position:fixed;top:0;width:100%;z-index:999;
+          padding:1rem 0;
+          background:rgba(10,10,12,.85);
+          backdrop-filter:blur(10px);
+          border-bottom:1px solid var(--card-bg);
+      }
+      .navbar{
+          max-width:1200px;margin:auto;padding:0 2rem;
+          display:flex;justify-content:space-between;align-items:center;
+      }
+      .logo{
+          font-size:2rem;font-weight:900;
+      }
+      .logo .highlight-dot{color:var(--primary-color);}
+      .nav-links{
+          display:flex;list-style:none;gap:1.5rem;
+      }
+      .nav-links li a{
+          color:var(--secondary-text);text-transform:uppercase;
+          font-size:.9rem;letter-spacing:.07em;position:relative;
+      }
+      .nav-links li a::after{
+          content:'';position:absolute;left:0;bottom:-.3rem;height:2px;width:0;
+          background:var(--primary-color);transition:.3s;
+      }
+      .nav-links li a:hover{color:#fff;}
+      .nav-links li a:hover::after{width:100%;}
+
+      main{padding-top:5rem;}
+      section{padding:6rem 0;}
+      .container{
+          max-width:1200px;margin:auto;padding:0 2rem;
+      }
+      h2{
+          text-align:center;font-size:2.8rem;margin-bottom:3rem;
+          text-transform:uppercase;font-weight:700;
+      }
+      h2 .highlight{color:var(--primary-color);}
+
+      /* BUTTON */
+      .btn{
+          padding:1rem 2rem;border-radius:999px;border:none;
+          text-transform:uppercase;font-weight:700;
+          background:linear-gradient(135deg,var(--primary-color),#ff8ed6);
+          color:#fff;
+          box-shadow:0 10px 25px rgba(255,79,191,.35);
+          cursor:pointer;
+      }
+
+      /* HERO */
+      #home{
+          min-height:100vh;
+          display:flex;justify-content:center;align-items:center;text-align:center;
+          background:
+            linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.85)),
+            url('https://images.pexels.com/photos/3373746/pexels-photo-3373746.jpeg')
+            no-repeat center center/cover;
+      }
+      .hero-content h1{
+          font-size:3.3rem;font-weight:900;text-transform:uppercase;margin-bottom:1rem;
+      }
+      .hero-content h1 .highlight{color:var(--primary-color);}
+      .hero-content p{
+          max-width:760px;font-size:1.2rem;color:var(--secondary-text);
+          margin:0 auto 2.3rem;
+      }
+
+      /* SERVICES */
+      #servicos{background:var(--secondary-bg);}
+      .services-grid{
+          display:grid;gap:2rem;
+          grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      }
+      .service-card{
+          padding:2rem;border-radius:1.4rem;
+          border:1px solid rgba(255,255,255,.06);
+          background:radial-gradient(circle,var(--primary-color-soft),rgba(12,14,18,1));
+          box-shadow:0 18px 45px rgba(0,0,0,.65);
+      }
+      .service-card .icon{
+          width:3rem;height:3rem;border-radius:1rem;
+          background:rgba(0,0,0,.55);
+          display:flex;align-items:center;justify-content:center;
+          margin-bottom:1.2rem;
+      }
+      .service-card .icon i{
+          color:var(--primary-color);font-size:1.5rem;
+      }
+
+      /* PORTFOLIO */
+      #portfolio{
+          background:radial-gradient(circle,var(--primary-color-soft),#0d0f12);
+      }
+      .portfolio-grid{
+          display:grid;gap:2rem;
+          grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      }
+      .portfolio-item{
+          overflow:hidden;border-radius:1.4rem;position:relative;
+          box-shadow:0 18px 45px rgba(0,0,0,.7);
+      }
+      .portfolio-item img{
+          width:100%;height:100%;object-fit:cover;
+          transition:.35s ease;
+      }
+      .portfolio-overlay{
+          position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.92),rgba(10,10,10,.7));
+          opacity:0;transition:.35s ease;padding:1.6rem;
+          display:flex;flex-direction:column;justify-content:flex-end;
+      }
+      .portfolio-item:hover img{transform:scale(1.05);}
+      .portfolio-item:hover .portfolio-overlay{opacity:1;}
+
+      /* CONTATO */
+      #contato{
+          background:linear-gradient(135deg,#060607,#0d0f12,#3b0025);
+      }
+      .contact-wrapper{
+          display:grid;gap:3rem;
+          grid-template-columns:1fr 1fr;
+      }
+      .contact-text p{
+          color:var(--secondary-text);margin-bottom:1.2rem;
+      }
+      .contact-info-line{
+          display:flex;gap:.8rem;margin-bottom:.8rem;color:var(--secondary-text);
+      }
+      .contact-info-line i{color:var(--primary-color);}
+      .contact-form{
+          padding:2rem;border-radius:1.5rem;
+          border:1px solid rgba(255,255,255,.08);
+          background:rgba(6,6,12,.9);
+      }
+      .contact-form input,
+      .contact-form textarea{
+          width:100%;padding:.9rem 1rem;border-radius:.9rem;
+          border:1px solid rgba(255,255,255,.1);
+          background:rgba(14,14,20,.95);color:white;
+      }
+      .contact-form textarea{min-height:140px;}
+
+      /* FOOTER */
+      .footer{
+          background:#060607;border-top:1px solid rgba(255,255,255,.05);
+          padding:3rem 0 2rem;
+      }
+      .footer-content{text-align:center;}
+      .footer-logo{
+          font-size:2rem;font-weight:900;margin-bottom:1rem;
+      }
+      .footer-logo span{color:var(--primary-color);}
+      .footer-info{
+          margin-top:2rem;padding-top:2rem;border-top:1px solid #333;
+      }
+      .footer-info p{
+          margin-bottom:.75rem;color:#d1d1d1;
+      }
+
+      .copyright{
+          text-align:center;margin-top:1.8rem;color:#777;font-size:.85rem;
+      }
+
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="navbar">
+        <a href="#home" class="logo">DBL<span class="highlight-dot">.</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section id="home">
+    <div class="hero-content">
+        <h1>Beleza <span class="highlight">Que</span> Inspira <span class="highlight">Você</span>.</h1>
+        <p>
+            A Deo Beauty oferece cosméticos, perfumaria, higiene e moda, com produtos selecionados
+            para realçar sua beleza todos os dias.
+        </p>
+        <a href="#contato" class="btn">Conhecer Produtos</a>
+    </div>
+</section>
+
+<section id="servicos">
+    <div class="container">
+
+        <h2>Nossos <span class="highlight">Serviços</span></h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-pump-soap"></i></div>
+                <h3>Cosméticos & Perfumaria</h3>
+                <p>Produtos de beleza, cuidados pessoais e perfumaria de alta qualidade.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-shirt"></i></div>
+                <h3>Moda & Acessórios</h3>
+                <p>Roupas e acessórios modernos para todos os estilos.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-tags"></i></div>
+                <h3>Promoções & Ofertas</h3>
+                <p>Destaques especiais e vantagens exclusivas para nossos clientes.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="portfolio">
+    <div class="container">
+
+        <h2>Nossos <span class="highlight">Produtos</span></h2>
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/vZsrwD0k/branding.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Cosméticos</h3>
+                    <p>Cuidados de beleza e produtos selecionados.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/ZRG9PD2m/que-e-planejamento-est.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Perfumaria</h3>
+                    <p>Fragrâncias marcantes e sofisticadas.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/yYFRjs7Q/ximagem-varejo-o-guia-completo-de...ias-para-o-marketing-de-varejo-jpg-pagespeed-ic-8Gp-Wxv-U8.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Moda & Acessórios</h3>
+                    <p>Peças que valorizam seu estilo e presença.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="contato">
+    <div class="container">
+
+        <h2>Fale <span class="highlight">Conosco</span></h2>
+
+        <div class="contact-wrapper">
+
+            <div class="contact-text">
+                <p>Entre em contato para informações sobre produtos, ofertas e atendimento personalizado.</p>
+
+                <div class="contact-info-line">
+                    <i class="fas fa-location-dot"></i>
+                    <span>Fortaleza - CE • Cosméticos & Moda</span>
+                </div>
+
+                <div class="contact-info-line">
+                    <i class="fas fa-envelope"></i>
+                    <span>societariofenixassessoria@gmail.com</span>
+                </div>
+
+                <div class="contact-info-line">
+                    <i class="fas fa-phone"></i>
+                    <span>(11) 5957-3289</span>
+                </div>
+
+            </div>
+
+            <form class="contact-form" action="#" method="POST">
+                <input type="text" name="name" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Seu E-mail" required>
+                <textarea name="message" placeholder="Como podemos ajudar você?" required></textarea>
+                <button class="btn" type="submit">Enviar Mensagem</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-logo">DEO BEAUTY</div>
+
+            <div class="footer-info">
+                <p><strong>RAZÃO SOCIAL:</strong> Deo Beauty Comercio em Geral Ltda</p>
+                <p><strong>CNPJ:</strong> 59.352.498/0003-66</p>
+                <p><strong>ENDEREÇO:</strong> R Desembargador Lauro Nogueira, 1500 Quiosque Q105b – Papicu, Fortaleza-CE. CEP: 60176-065</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2025 Deo Beauty Comercio em Geral Ltda. Todos os direitos reservados.</p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
+
+<!-- Dados extraídos automaticamente do cartão CNPJ. :contentReference[oaicite:0]{index=0} -->
